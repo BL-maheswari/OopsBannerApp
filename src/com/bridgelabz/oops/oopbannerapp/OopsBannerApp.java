@@ -1,111 +1,81 @@
 package com.bridgelabz.oops.oopbannerapp;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class OopsBannerApp {
+
 	
 
-	    static class CharacterPatternMap {
-	        private char character;
-	        private String[] pattern;
+	    public static void main(String[] args) {
 
-	        public CharacterPatternMap(char character, String[] pattern) {
-	            this.character = character;
-	            this.pattern = pattern;
-	        }
+	        Map<Character, CharacterPattern> characterMap = createCharacterMap();
+	        String message = "OOPS";
 
-	        public char getCharacter() {
-	            return character;
-	        }
+	        int height = characterMap.get('O').getHeight();
 
-	        public String[] getPattern() {
-	            return pattern;
-	        }
-	    }
-
-	    public static String[] getOPattern() {
-	        return new String[]{
-	                "   ***    ",
-	                " **   **  ",
-	                "**     ** ",
-	                "**     ** ",
-	                "**     ** ",
-	                "**     ** ",
-	                "**     ** ",
-	                " **   **  ",
-	                "   ***    "
-	        };
-	    }
-
-	    public static String[] getPPattern() {
-	        return new String[]{
-	                "******    ",
-	                "**    **  ",
-	                "**     ** ",
-	                "**    **  ",
-	                "******    ",
-	                "**        ",
-	                "**        ",
-	                "**        ",
-	                "**        "
-	        };
-	    }
-
-	    public static String[] getSPattern() {
-	        return new String[]{
-	                "    ***** ",
-	                "  **      ",
-	                "**        ",
-	                "  **      ",
-	                "    ***   ",
-	                "      **  ",
-	                "        **",
-	                "      **  ",
-	                " *****    "
-	        };
-	    }
-
-	    public static CharacterPatternMap[] createCharacterPatternMaps() {
-	        return new CharacterPatternMap[]{
-	                new CharacterPatternMap('o', getOPattern()),
-	                new CharacterPatternMap('p', getPPattern()),
-	                new CharacterPatternMap('s', getSPattern())
-	        };
-	    }
-
-	    public static String[] getCharacterPattern(char ch, CharacterPatternMap[] maps) {
-	        for (CharacterPatternMap map : maps) {
-	            if (map.getCharacter() == ch) {
-	                return map.getPattern();
-	            }
-	        }
-	        return new String[]{
-	                "          ",
-	                "          ",
-	                "          ",
-	                "          ",
-	                "          ",
-	                "          ",
-	                "          ",
-	                "          ",
-	                "          "
-	        };
-	    }
-
-	    public static void printMessage(String message, CharacterPatternMap[] maps) {
-	        char[] chars = message.toLowerCase().toCharArray();
-
-	        for (int row = 0; row < 9; row++) {
-	            for (char ch : chars) {
-	                String[] pattern = getCharacterPattern(ch, maps);
-	                System.out.print(pattern[row] + "  ");
+	        for (int i = 0; i < height; i++) {
+	            for (char ch : message.toCharArray()) {
+	                System.out.print(characterMap.get(ch).getLine(i) + " ");
 	            }
 	            System.out.println();
 	        }
 	    }
 
-	    public static void main(String[] args) {
-	        CharacterPatternMap[] charMaps = createCharacterPatternMaps();
-	        printMessage("OOPS", charMaps);
+	    private static Map<Character, CharacterPattern> createCharacterMap() {
+
+	        Map<Character, CharacterPattern> map = new HashMap<>();
+
+	        map.put('O', new CharacterPattern(new String[]{
+	                "   ***    ",
+	                " **   **  ",
+	                "**     ** ",
+	                "**     ** ",
+	                "**     ** ",
+	                " **   **  ",
+	                "   ***    "
+	        }));
+
+	        map.put('P', new CharacterPattern(new String[]{
+	                "******   ",
+	                "**    ** ",
+	                "**    ** ",
+	                "******   ",
+	                "**       ",
+	                "**       ",
+	                "**       "
+	        }));
+
+	        map.put('S', new CharacterPattern(new String[]{
+	                " *****   ",
+	                "**       ",
+	                "**       ",
+	                " *****   ",
+	                "      ** ",
+	                "      ** ",
+	                " *****   "
+	        }));
+
+	        return map;
 	    }
 	}
 
+	// Model class
+	class CharacterPattern {
+
+	    private final String[] pattern;
+
+	    public CharacterPattern(String[] pattern) {
+	        this.pattern = pattern;
+	    }
+
+	    public String getLine(int index) {
+	        return pattern[index];
+	    }
+
+	    public int getHeight() {
+	        return pattern.length;
+	    }
+	}
+	
 
